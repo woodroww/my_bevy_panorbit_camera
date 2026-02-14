@@ -758,6 +758,11 @@ fn pan_orbit_camera(
                 || pan_orbit.force_update
             {
                 // Interpolate towards the target values
+                let new_yaw = pan_orbit.target_yaw;
+                let new_pitch = pan_orbit.target_pitch;
+                let new_radius = pan_orbit.target_radius;
+                let new_focus = pan_orbit.target_focus;
+                /*
                 let new_yaw = util::lerp_and_snap_f32(
                     yaw,
                     pan_orbit.target_yaw,
@@ -782,7 +787,7 @@ fn pan_orbit_camera(
                     pan_orbit.pan_smoothness,
                     delta,
                 );
-
+                */
                 util::update_orbit_transform(
                     new_yaw,
                     new_pitch,
